@@ -24,9 +24,9 @@ int main(void)
   poly *c = &mat[0].vec[2];
   polyvecl s1;
 
-  printf("CRYPTO_PUBLICKEYBYTES = %d\n", CRYPTO_PUBLICKEYBYTES);
-  printf("CRYPTO_SECRETKEYBYTES = %d\n", CRYPTO_SECRETKEYBYTES);
-  printf("CRYPTO_BYTES = %d\n", CRYPTO_BYTES);
+  //printf("CRYPTO_PUBLICKEYBYTES = %d\n", CRYPTO_PUBLICKEYBYTES);
+  //printf("CRYPTO_SECRETKEYBYTES = %d\n", CRYPTO_SECRETKEYBYTES);
+  //printf("CRYPTO_BYTES = %d\n", CRYPTO_BYTES);
 
 
   for(i = 0; i < NTESTS; ++i) {
