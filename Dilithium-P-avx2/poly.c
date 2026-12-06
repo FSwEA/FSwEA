@@ -528,31 +528,29 @@ static unsigned int rej_eta(int32_t *a,
 *              - uint16_t nonce: 2-byte nonce
 **************************************************/
 #if ETA == 2
-#define POLY_UNIFORM_ETA_NBLOCKS ((136 + STREAM128_BLOCKBYTES - 1)/STREAM128_BLOCKBYTES)
+#define POLY_UNIFORM_ETA_NBLOCKS ((136 + STREAM256_BLOCKBYTES - 1)/STREAM256_BLOCKBYTES)
 #elif ETA == 4
-#define POLY_UNIFORM_ETA_NBLOCKS ((227 + STREAM128_BLOCKBYTES - 1)/STREAM128_BLOCKBYTES)
+#define POLY_UNIFORM_ETA_NBLOCKS ((227 + STREAM256_BLOCKBYTES - 1)/STREAM256_BLOCKBYTES)
 #endif
-void poly_uniform_eta_preinit(poly *a, stream128_state *state)
+void poly_uniform_eta_preinit(poly *a, stream256_state *state)
 {
   unsigned int ctr;
   __attribute__((aligned(32)))
-  uint8_t buf[POLY_UNIFORM_ETA_NBLOCKS*STREAM128_BLOCKBYTES+8];
+  uint8_t buf[POLY_UNIFORM_ETA_NBLOCKS*STREAM256_BLOCKBYTES+8];
 
-  stream128_squeezeblocks(buf, POLY_UNIFORM_ETA_NBLOCKS, state);
-  ctr = rej_eta(a->coeffs, N, buf, POLY_UNIFORM_ETA_NBLOCKS*STREAM128_BLOCKBYTES);
+  stream256_squeezeblocks(buf, POLY_UNIFORM_ETA_NBLOCKS, state);
+  ctr = rej_eta(a->coeffs, N, buf, POLY_UNIFORM_ETA_NBLOCKS*STREAM256_BLOCKBYTES);
 
   while(ctr < N) {
-    stream128_squeezeblocks(buf, 1, state);
-    ctr += rej_eta(a->coeffs + ctr, N - ctr, buf, STREAM128_BLOCKBYTES);
+    stream256_squeezeblocks(buf, 1, state);
+    ctr += rej_eta(a->coeffs + ctr, N - ctr, buf, STREAM256_BLOCKBYTES);
   }
 }
 
-void poly_uniform_eta(poly *a,
-                      const uint8_t seed[SEEDBYTES],
-                      uint16_t nonce)
+void poly_uniform_eta(poly *a, const uint8_t seed[CRHBYTES], uint16_t nonce)
 {
-  stream128_state state;
-  stream128_init(&state, seed, nonce);
+  stream256_state state;
+  stream256_init(&state, seed, nonce);
   poly_uniform_eta_preinit(a, &state);
 }
 
@@ -561,7 +559,7 @@ void poly_uniform_eta_4x(poly *a0,
                          poly *a1,
                          poly *a2,
                          poly *a3,
-                         const uint8_t seed[32],
+                         const uint8_t seed[CRHBYTES],
                          uint16_t nonce0,
                          uint16_t nonce1,
                          uint16_t nonce2,
@@ -576,38 +574,44 @@ void poly_uniform_eta_4x(poly *a0,
   uint8_t buf[4][352];
 #endif
   __m256i f;
+  __m128i g;
   keccakx4_state state;
 
-  f = _mm256_load_si256((__m256i *)seed);
+  f = _mm256_loadu_si256((const __m256i *)seed);
   _mm256_store_si256((__m256i *)buf[0], f);
   _mm256_store_si256((__m256i *)buf[1], f);
   _mm256_store_si256((__m256i *)buf[2], f);
   _mm256_store_si256((__m256i *)buf[3], f);
+  g = _mm_loadu_si128((const __m128i *)&seed[32]);
+  _mm_store_si128((__m128i *)&buf[0][32], g);
+  _mm_store_si128((__m128i *)&buf[1][32], g);
+  _mm_store_si128((__m128i *)&buf[2][32], g);
+  _mm_store_si128((__m128i *)&buf[3][32], g);
 
-  buf[0][SEEDBYTES+0] = nonce0;
-  buf[0][SEEDBYTES+1] = nonce0 >> 8;
-  buf[1][SEEDBYTES+0] = nonce1;
-  buf[1][SEEDBYTES+1] = nonce1 >> 8;
-  buf[2][SEEDBYTES+0] = nonce2;
-  buf[2][SEEDBYTES+1] = nonce2 >> 8;
-  buf[3][SEEDBYTES+0] = nonce3;
-  buf[3][SEEDBYTES+1] = nonce3 >> 8;
+  buf[0][CRHBYTES+0] = nonce0;
+  buf[0][CRHBYTES+1] = nonce0 >> 8;
+  buf[1][CRHBYTES+0] = nonce1;
+  buf[1][CRHBYTES+1] = nonce1 >> 8;
+  buf[2][CRHBYTES+0] = nonce2;
+  buf[2][CRHBYTES+1] = nonce2 >> 8;
+  buf[3][CRHBYTES+0] = nonce3;
+  buf[3][CRHBYTES+1] = nonce3 >> 8;
 
-  shake128x4_absorb(&state, buf[0], buf[1], buf[2], buf[3], SEEDBYTES + 2);
-  shake128x4_squeezeblocks(buf[0], buf[1], buf[2], buf[3], POLY_UNIFORM_ETA_NBLOCKS, &state);
+  shake256x4_absorb(&state, buf[0], buf[1], buf[2], buf[3], CRHBYTES + 2);
+  shake256x4_squeezeblocks(buf[0], buf[1], buf[2], buf[3], POLY_UNIFORM_ETA_NBLOCKS, &state);
 
-  ctr0 = rej_eta(a0->coeffs, N, buf[0], POLY_UNIFORM_ETA_NBLOCKS*SHAKE128_RATE);
-  ctr1 = rej_eta(a1->coeffs, N, buf[1], POLY_UNIFORM_ETA_NBLOCKS*SHAKE128_RATE);
-  ctr2 = rej_eta(a2->coeffs, N, buf[2], POLY_UNIFORM_ETA_NBLOCKS*SHAKE128_RATE);
-  ctr3 = rej_eta(a3->coeffs, N, buf[3], POLY_UNIFORM_ETA_NBLOCKS*SHAKE128_RATE);
+  ctr0 = rej_eta(a0->coeffs, N, buf[0], POLY_UNIFORM_ETA_NBLOCKS*SHAKE256_RATE);
+  ctr1 = rej_eta(a1->coeffs, N, buf[1], POLY_UNIFORM_ETA_NBLOCKS*SHAKE256_RATE);
+  ctr2 = rej_eta(a2->coeffs, N, buf[2], POLY_UNIFORM_ETA_NBLOCKS*SHAKE256_RATE);
+  ctr3 = rej_eta(a3->coeffs, N, buf[3], POLY_UNIFORM_ETA_NBLOCKS*SHAKE256_RATE);
 
   while(ctr0 < N || ctr1 < N || ctr2 < N || ctr3 < N) {
-    shake128x4_squeezeblocks(buf[0], buf[1], buf[2], buf[3], 1, &state);
+    shake256x4_squeezeblocks(buf[0], buf[1], buf[2], buf[3], 1, &state);
 
-    ctr0 += rej_eta(a0->coeffs + ctr0, N - ctr0, buf[0], SHAKE128_RATE);
-    ctr1 += rej_eta(a1->coeffs + ctr1, N - ctr1, buf[1], SHAKE128_RATE);
-    ctr2 += rej_eta(a2->coeffs + ctr2, N - ctr2, buf[2], SHAKE128_RATE);
-    ctr3 += rej_eta(a3->coeffs + ctr3, N - ctr3, buf[3], SHAKE128_RATE);
+    ctr0 += rej_eta(a0->coeffs + ctr0, N - ctr0, buf[0], SHAKE256_RATE);
+    ctr1 += rej_eta(a1->coeffs + ctr1, N - ctr1, buf[1], SHAKE256_RATE);
+    ctr2 += rej_eta(a2->coeffs + ctr2, N - ctr2, buf[2], SHAKE256_RATE);
+    ctr3 += rej_eta(a3->coeffs + ctr3, N - ctr3, buf[3], SHAKE256_RATE);
   }
 }
 #endif

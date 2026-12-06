@@ -1,0 +1,196 @@
+Dilihtum PARAMS I:
+--------------------
+params:  {'n': 256, 'k': 4, 'l': 4, 'q': 8380417, 'd': 13, 'eta1': 2, 'eta2': 2, 'beta1': 78, 'beta2': 78, 'c': 39, 'gamma1': 131072, 'gamma2': 95232, 'gamma3': 190465, 'w': 80}
+Repet.:  (1.8468195042859092, 2.32666079396409, 4.29692253415022)
+com costs:  (1312.0, 2420.0, 3732.0)
+SIS Attack:
+SIS attacks uses block-size 417 and 2020 samples
+SIS & 2020 & 417 & 121 & 110 & 0
+LWE Attack:
+Primal attacks uses block-size 424 and 966 samples
+Primal: 966 & 424 & 124 & 112
+
+Dual attacks uses block-size 421 and 986 samples
+shortest vector used has length l=7503328.49, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -43.66, log2 nvector per run 87.37
+Dual:   986 & 421 & 123 & 111
+
+
+Dilihtum PARAMS II:
+--------------------
+params:  {'n': 256, 'k': 6, 'l': 5, 'q': 8380417, 'd': 13, 'eta1': 4, 'eta2': 4, 'beta1': 196, 'beta2': 196, 'c': 49, 'gamma1': 524288, 'gamma2': 261888, 'gamma3': 523777, 'w': 55}
+Repet.:  (1.6157936364766756, 3.167444953724875, 5.117937400118811)
+com costs:  (1952.0, 3293.0, 5245.0)
+SIS Attack:
+SIS attacks uses block-size 602 and 2852 samples
+SIS & 2852 & 602 & 176 & 159 & 0
+LWE Attack:
+Primal attacks uses block-size 624 and 1301 samples
+Primal: 1301 & 624 & 182 & 165
+
+Dual attacks uses block-size 620 and 1351 samples
+shortest vector used has length l=4951212.32, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -64.27, log2 nvector per run 128.66
+Dual:   1351 & 620 & 181 & 164
+
+
+Dilihtum PARAMS III:
+--------------------
+params:  {'n': 256, 'k': 8, 'l': 7, 'q': 8380417, 'd': 13, 'eta1': 2, 'eta2': 2, 'beta1': 120, 'beta2': 120, 'c': 60, 'gamma1': 524288, 'gamma2': 261888, 'gamma3': 523777, 'w': 75}
+Repet.:  (1.5097024406811521, 2.56650063140823, 3.874652267246723)
+com costs:  (2592.0, 4595.0, 7187.0)
+SIS Attack:
+SIS attacks uses block-size 868 and 3754 samples
+SIS & 3754 & 868 & 253 & 230 & 0
+LWE Attack:
+Primal attacks uses block-size 863 and 1676 samples
+Primal: 1676 & 863 & 252 & 228
+
+Dual attacks uses block-size 859 and 1656 samples
+shortest vector used has length l=10599076.67, q=8380417, `l<q'= 0,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -89.10, log2 nvector per run 178.26
+Dual:   1656 & 859 & 251 & 227
+
+
+Speed-Opt PARAMS I:
+--------------------
+params:  {'n': 256, 'k': 4, 'l': 4, 'q': 8380417, 'd': 13, 'eta1': 2, 'eta2': 2, 'beta1': 78, 'beta2': 78, 'c': 39, 'gamma1': 131072, 'gamma2': 135168, 'gamma3': 185168, 'w': 60}
+Repet.:  (1.8468195042859092, 1.8335244199084693, 3.3861886602714684)
+com costs:  (1312.0, 2400.0, 3712.0)
+SIS Attack:
+SIS attacks uses block-size 419 and 2025 samples
+SIS & 2025 & 419 & 122 & 111 & 0
+LWE Attack:
+Primal attacks uses block-size 424 and 966 samples
+Primal: 966 & 424 & 124 & 112
+
+Dual attacks uses block-size 421 and 986 samples
+shortest vector used has length l=7503328.49, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -43.66, log2 nvector per run 87.37
+Dual:   986 & 421 & 123 & 111
+
+
+Speed-Opt PARAMS II:
+--------------------
+params:  {'n': 256, 'k': 6, 'l': 5, 'q': 8380417, 'd': 14, 'eta1': 4, 'eta2': 4, 'beta1': 196, 'beta2': 196, 'c': 49, 'gamma1': 524288, 'gamma2': 380928, 'gamma3': 495928, 'w': 70}
+Repet.:  (1.6157936364766756, 2.240420102703575, 3.620056544982856)
+com costs:  (1760.0, 3308.0, 5068.0)
+SIS Attack:
+SIS attacks uses block-size 602 and 2852 samples
+SIS & 2852 & 602 & 176 & 159 & 0
+LWE Attack:
+Primal attacks uses block-size 624 and 1301 samples
+Primal: 1301 & 624 & 182 & 165
+
+Dual attacks uses block-size 620 and 1351 samples
+shortest vector used has length l=4951212.32, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -64.27, log2 nvector per run 128.66
+Dual:   1351 & 620 & 181 & 164
+
+
+Speed-Opt PARAMS III:
+--------------------
+params:  {'n': 256, 'k': 8, 'l': 7, 'q': 8380417, 'd': 14, 'eta1': 2, 'eta2': 2, 'beta1': 120, 'beta2': 120, 'c': 60, 'gamma1': 524288, 'gamma2': 380928, 'gamma3': 509928, 'w': 100}
+Repet.:  (1.5097024406811521, 1.9271053065716162, 2.909355584780769)
+com costs:  (2336.0, 4620.0, 6956.0)
+SIS Attack:
+SIS attacks uses block-size 868 and 3754 samples
+SIS & 3754 & 868 & 253 & 230 & 0
+LWE Attack:
+Primal attacks uses block-size 863 and 1676 samples
+Primal: 1676 & 863 & 252 & 228
+
+Dual attacks uses block-size 859 and 1656 samples
+shortest vector used has length l=10599076.67, q=8380417, `l<q'= 0,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -89.10, log2 nvector per run 178.26
+Dual:   1656 & 859 & 251 & 227
+
+
+Compt-Opt PARAMS I:
+--------------------
+params:  {'n': 256, 'k': 4, 'l': 4, 'q': 2081281, 'd': 13, 'eta1': 1, 'eta2': 1, 'beta1': 39, 'beta2': 39, 'c': 39, 'gamma1': 32768, 'gamma2': 130080, 'gamma3': 180080, 'w': 62}
+Repet.:  (3.385412788470775, 1.3701655507829467, 4.638575977942691)
+com costs:  (1056.0, 2146.0, 3202.0)
+SIS Attack:
+SIS attacks uses block-size 430 and 1875 samples
+SIS & 1875 & 430 & 125 & 114 & 0
+LWE Attack:
+Primal attacks uses block-size 434 and 906 samples
+Primal: 906 & 434 & 126 & 115
+
+Dual attacks uses block-size 431 and 926 samples
+shortest vector used has length l=3263196.70, q=2081281, `l<q'= 0,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -44.67, log2 nvector per run 89.44
+Dual:   926 & 431 & 126 & 114
+
+
+Compt-Opt PARAMS II:
+--------------------
+params:  {'n': 256, 'k': 6, 'l': 5, 'q': 2081281, 'd': 13, 'eta1': 2, 'eta2': 2, 'beta1': 98, 'beta2': 98, 'c': 49, 'gamma1': 131072, 'gamma2': 260160, 'gamma3': 315160, 'w': 54}
+Repet.:  (2.604886763398369, 1.8049256556185977, 4.701626949239008)
+com costs:  (1568.0, 2972.0, 4540.0)
+SIS Attack:
+SIS attacks uses block-size 625 and 2742 samples
+SIS & 2742 & 625 & 182 & 165 & 0
+LWE Attack:
+Primal attacks uses block-size 635 and 1211 samples
+Primal: 1211 & 635 & 185 & 168
+
+Dual attacks uses block-size 631 and 1236 samples
+shortest vector used has length l=2264717.33, q=2081281, `l<q'= 0,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -65.44, log2 nvector per run 130.94
+Dual:   1236 & 631 & 184 & 167
+
+
+Compt-Opt PARAMS III:
+--------------------
+params:  {'n': 256, 'k': 8, 'l': 7, 'q': 2081281, 'd': 13, 'eta1': 1, 'eta2': 1, 'beta1': 60, 'beta2': 60, 'c': 60, 'gamma1': 131072, 'gamma2': 260160, 'gamma3': 324160, 'w': 75}
+Repet.:  (2.2716360799451976, 1.616483493551884, 3.6720622265883196)
+com costs:  (2080.0, 4147.0, 6227.0)
+SIS Attack:
+SIS attacks uses block-size 893 and 3629 samples
+SIS & 3629 & 893 & 261 & 236 & 0
+LWE Attack:
+Primal attacks uses block-size 880 and 1551 samples
+Primal: 1551 & 880 & 257 & 233
+
+Dual attacks uses block-size 876 and 1521 samples
+shortest vector used has length l=4603342.20, q=2081281, `l<q'= 0,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -90.87, log2 nvector per run 181.79
+Dual:   1521 & 876 & 256 & 232
+
+
+Secur-Enh PARAMS I:
+--------------------
+params:  {'n': 256, 'k': 4, 'l': 4, 'q': 8380417, 'd': 13, 'eta1': 2, 'eta2': 4, 'beta1': 78, 'beta2': 156, 'c': 39, 'gamma1': 65536, 'gamma2': 261888, 'gamma3': 311964, 'w': 80}
+Repet.:  (3.4119967754924803, 1.8551716888812497, 6.329839820447763)
+com costs:  (1312.0, 2292.0, 3604.0)
+SIS Attack:
+SIS attacks uses block-size 439 and 1970 samples
+SIS & 1970 & 439 & 128 & 116 & 0 
+LWE Attack:
+Primal attacks uses block-size 446 and 981 samples
+Primal: 981 & 446 & 130 & 118 
+
+Dual attacks uses block-size 443 and 996 samples
+shortest vector used has length l=4209636.82, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -45.90, log2 nvector per run 91.93
+Dual:   996 & 443 & 129 & 117 
+
+
+Secur-Enh PARAMS III:
+--------------------
+params:  {'n': 256, 'k': 8, 'l': 7, 'q': 8380417, 'd': 13, 'eta1': 2, 'eta2': 3, 'beta1': 120, 'beta2': 180, 'c': 60, 'gamma1': 262144, 'gamma2': 698368, 'gamma3': 762871, 'w': 75}
+Repet.:  (2.2794173209084096, 1.7053901278803474, 3.8872957963966717)
+com costs:  (2592.0, 4371.0, 6963.0)
+SIS Attack:
+SIS attacks uses block-size 893 and 3724 samples
+SIS & 3724 & 893 & 261 & 236 & 0 
+LWE Attack:
+Primal attacks uses block-size 886 and 1676 samples
+Primal: 1676 & 886 & 259 & 235 
+
+Dual attacks uses block-size 882 and 1646 samples
+shortest vector used has length l=7592330.23, q=8380417, `l<q'= 1,`l/q<sqrt(n/12)'= 1
+log2(epsilon) = -91.49, log2 nvector per run 183.03
+Dual:   1646 & 882 & 257 & 233 

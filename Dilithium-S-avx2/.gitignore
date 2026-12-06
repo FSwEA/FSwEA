@@ -1,0 +1,36 @@
+# Object files
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+
+# Executables (Makefile build targets)
+PQCgenKAT_sign
+PQCgenKAT_sign2
+PQCgenKAT_sign5
+test/test_dilithium2
+test/test_dilithium5
+test/test_vectors2
+test/test_vectors5
+test/test_speed2
+test/test_speed5
+test/test_mul
+
+# IDE / Editor
+.idea/
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake

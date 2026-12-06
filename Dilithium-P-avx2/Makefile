@@ -1,9 +1,9 @@
 CC ?= /usr/bin/cc
 CFLAGS += -Wall -Wextra -Wpedantic -Wmissing-prototypes -Wredundant-decls \
   -Wshadow -Wpointer-arith -mavx2 -mpopcnt  -mbmi2 \
-  -march=native -mtune=native -O3 -g
+  -march=native -mtune=native -O3 -g -mno-avx512f
 NISTFLAGS += -Wno-unused-result -mavx2 -mpopcnt -mbmi2 \
-  -march=native -mtune=native -O3 -g
+  -march=native -mtune=native -O3 -g -mno-avx512f
 SOURCES = sign.c packing.c polyvec.c poly.c ntt.S invntt.S pointwise.S \
   consts.c rejsample.c rounding.c
 HEADERS = config.h params.h api.h sign.h packing.h polyvec.h poly.h ntt.h \

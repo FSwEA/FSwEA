@@ -84,7 +84,7 @@ int main(void)
 
   for(i = 0; i < NTESTS; ++i) {
     t[i] = cpucycles();
-    crypto_sign_verify(sm, CRYPTO_BYTES, sm, CRHBYTES, pk);
+    crypto_sign_verify(sm, CRYPTO_BYTES, sm + CRYPTO_BYTES, CRHBYTES, pk);
   }
   print_results("Verify:", t, NTESTS);
 

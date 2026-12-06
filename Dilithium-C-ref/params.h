@@ -18,7 +18,7 @@
 #define ETA 1
 #define TAU 39
 #define BETA 39
-#define BETA2 40
+#define BETA2 39
 #define GAMMA1 32768 // (1 << 15)
 #define GAMMA2 130080  // (Q-1)/16
 #define GAMMA3 180080
@@ -30,7 +30,7 @@
 #define ETA 2
 #define TAU 49
 #define BETA 98
-#define BETA2 100
+#define BETA2 98
 #define GAMMA1 131072 // (1 << 17)
 #define GAMMA2 260160 // (Q-1)/8
 #define GAMMA3 315160
@@ -42,7 +42,7 @@
 #define ETA 1
 #define TAU 60
 #define BETA 60
-#define BETA2 61
+#define BETA2 60
 #define GAMMA1 131072 // (1 << 17)
 #define GAMMA2 260160 // (Q-1)/8
 #define GAMMA3 324160
